@@ -92,6 +92,59 @@ Search / Export / Sync
 
 ---
 
+## Installation
+
+### Prerequisites
+
+- Node.js 20 or later
+- npm
+- Python 3.10 or later for backend services
+
+### Frontend Setup
+
+```bash
+npm install
+npm run dev
+```
+
+### Backend Setup
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+---
+
+## Usage
+
+1. Start the frontend with `npm run dev`.
+2. Start the backend API from the `backend` directory.
+3. Open the local Vite URL in a browser.
+4. Upload an image or PDF form.
+5. Review extracted OCR text and structured JSON.
+6. Search history or export saved records as needed.
+
+---
+
+## Contributing
+
+Contributions should follow the repository quality gates:
+
+```bash
+npm run lint
+npm run format:check
+npm run type_check
+npm run test
+npm run coverage
+npm run audit
+```
+
+Use Spec-Kit for new features by creating `specs/<feature>/spec.md`, `plan.md`, and `tasks.md` before implementation. See `CONTRIBUTING.md` for the full workflow.
+
+---
+
 ## Offline Mode
 
 All core functionality works without an internet connection using local AI models running on the CPU.

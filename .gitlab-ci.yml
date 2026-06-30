@@ -1,6 +1,9 @@
 stages:
   - lint
+  - format
+  - type_check
   - test
+  - coverage
   - audit
   - security
   - release
@@ -13,17 +16,38 @@ lint:
     - npm run lint
     - npm run lint:biome
     - npm run lint:oxlint
-    - npm run format:check
     - npm run knip
+
+format:
+  image: node:20
+  stage: format
+  script:
+    - npm ci
+    - npm run format:check
+
+type_check:
+  image: node:20
+  stage: type_check
+  script:
+    - npm ci
+    - npm run type_check
+    - npx tsc --noEmit
 
 test:
   image: node:20
   stage: test
   script:
     - npm ci
+    - npm run test
+
+coverage:
+  image: node:20
+  stage: coverage
+  script:
+    - npm ci
     - npm run coverage
 
-audit:
+dependency_audit:
   image: node:20
   stage: audit
   script:
