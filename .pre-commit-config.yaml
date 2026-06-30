@@ -28,3 +28,10 @@ repos:
     rev: v8.18.2
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: type-check
+        name: TypeScript type check
+        entry: npx tsc --noEmit
+        language: system
+        pass_filenames: false
