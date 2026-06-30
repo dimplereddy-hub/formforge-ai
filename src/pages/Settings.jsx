@@ -17,10 +17,16 @@ function ToggleRow({ icon: Icon, title, description, checked, onChange }) {
         type="button"
         role="switch"
         aria-checked={checked}
-        className={`relative h-7 w-12 rounded-full transition ${checked ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-700'}`}
+        className={`relative h-7 w-12 rounded-full transition ${
+          checked ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-700'
+        }`}
         onClick={() => onChange(!checked)}
       >
-        <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition ${checked ? 'left-6' : 'left-1'}`} />
+        <span
+          className={`absolute top-1 h-5 w-5 rounded-full bg-white transition ${
+            checked ? 'left-6' : 'left-1'
+          }`}
+        />
       </button>
     </div>
   );
@@ -46,7 +52,8 @@ export default function Settings({ app }) {
         <p className="text-sm font-semibold text-primary">Settings</p>
         <h1 className="text-3xl font-black tracking-tight">Workspace preferences</h1>
         <p className="max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
-          Control the local dashboard experience while the backend OCR and AI pipeline is being built.
+          Control the local dashboard experience while the backend OCR and AI pipeline is being
+          built.
         </p>
       </section>
 
@@ -78,21 +85,29 @@ export default function Settings({ app }) {
             <h2 className="font-bold">About FormForge AI</h2>
           </div>
           <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-            FormForge AI converts handwritten and printed forms into structured JSON using OCR and local AI models. This frontend uses mocked Axios responses only and is ready to connect to FastAPI endpoints.
+            FormForge AI converts handwritten and printed forms into structured JSON using OCR and
+            local AI models. This frontend uses mocked Axios responses only and is ready to connect
+            to FastAPI endpoints.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {['React', 'Vite', 'Tailwind CSS', 'Axios', 'React Router', 'Lucide Icons'].map((item) => (
-              <span key={item} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {item}
-              </span>
-            ))}
+            {['React', 'Vite', 'Tailwind CSS', 'Axios', 'React Router', 'Lucide Icons'].map(
+              (item) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                >
+                  {item}
+                </span>
+              )
+            )}
           </div>
         </div>
         <div className="rounded-lg bg-gradient-to-br from-primary to-secondary p-5 text-white">
           <MonitorCog className="mb-3 h-6 w-6" />
           <p className="text-lg font-bold">Backend connection point</p>
           <p className="mt-2 text-sm leading-6 text-white/85">
-            Replace the mock functions in services/api.js with real upload, extract, history, and delete routes when the FastAPI service is available.
+            Replace the mock functions in services/api.js with real upload, extract, history, and
+            delete routes when the FastAPI service is available.
           </p>
         </div>
       </section>

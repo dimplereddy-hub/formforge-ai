@@ -21,10 +21,13 @@ export default function History({ app }) {
 
   const filteredRecords = useMemo(() => {
     return records.filter((record) => {
-      const haystack = `${record.id} ${record.fileName} ${record.data.name} ${record.data.email} ${record.data.recordType}`.toLowerCase();
+      const haystack =
+        `${record.id} ${record.fileName} ${record.data.name} ${record.data.email} ${record.data.recordType}`.toLowerCase();
       const matchesQuery = haystack.includes(query.toLowerCase());
       const matchesFilter =
-        filter === 'all' || (filter === 'processed' && record.status === 'Processed') || (filter === 'high' && record.confidence >= 90);
+        filter === 'all' ||
+        (filter === 'processed' && record.status === 'Processed') ||
+        (filter === 'high' && record.confidence >= 90);
       return matchesQuery && matchesFilter;
     });
   }, [records, query, filter]);
@@ -45,7 +48,9 @@ export default function History({ app }) {
 
       <section className="glass-card overflow-hidden rounded-lg">
         {loading ? (
-          <div className="p-5"><LoadingSpinner label="Loading saved records" /></div>
+          <div className="p-5">
+            <LoadingSpinner label="Loading saved records" />
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
@@ -67,7 +72,9 @@ export default function History({ app }) {
                       <p className="text-xs text-slate-500">{record.id}</p>
                     </td>
                     <td className="px-5 py-4">{record.data.name}</td>
-                    <td className="px-5 py-4 text-slate-500 dark:text-slate-400">{record.uploadedAt}</td>
+                    <td className="px-5 py-4 text-slate-500 dark:text-slate-400">
+                      {record.uploadedAt}
+                    </td>
                     <td className="px-5 py-4">
                       <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-primary dark:bg-blue-950/40 dark:text-blue-200">
                         {record.confidence}%
@@ -82,7 +89,11 @@ export default function History({ app }) {
                           title="View"
                           aria-label={`View ${record.fileName}`}
                           onClick={() => {
-                            app.setLatestResult({ ...record, ocrText: 'Mock OCR text restored from history.', previewUrl: '' });
+                            app.setLatestResult({
+                              ...record,
+                              ocrText: 'Mock OCR text restored from history.',
+                              previewUrl: '',
+                            });
                             navigate('/results');
                           }}
                         >
@@ -103,7 +114,9 @@ export default function History({ app }) {
                 ))}
               </tbody>
             </table>
-            {!filteredRecords.length && <p className="p-6 text-center text-sm text-slate-500">No matching records found.</p>}
+            {!filteredRecords.length && (
+              <p className="p-6 text-center text-sm text-slate-500">No matching records found.</p>
+            )}
           </div>
         )}
       </section>

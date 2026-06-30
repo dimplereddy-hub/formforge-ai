@@ -16,10 +16,18 @@ export default function FilePreview({ file, previewUrl, fileName = 'patient-inta
       </div>
       <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-900">
         {previewUrl && !isPdf ? (
-          <img className="h-full w-full object-contain" src={previewUrl} alt="Uploaded form preview" />
+          <img
+            className="h-full w-full object-contain"
+            src={previewUrl}
+            alt="Uploaded form preview"
+          />
         ) : (
           <div className="flex flex-col items-center gap-3 px-6 text-center text-slate-500">
-            {isPdf ? <FileText className="h-16 w-16 text-secondary" /> : <ImageIcon className="h-16 w-16 text-primary" />}
+            {isPdf ? (
+              <FileText className="h-16 w-16 text-secondary" />
+            ) : (
+              <ImageIcon className="h-16 w-16 text-primary" />
+            )}
             <span className="text-sm font-medium">
               {isPdf ? 'PDF preview placeholder' : 'Upload an image to preview it here'}
             </span>

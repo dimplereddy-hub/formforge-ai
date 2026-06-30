@@ -24,7 +24,7 @@ const mockRecord = {
 
 const wait = (payload, delay = 850) =>
   new Promise((resolve) => {
-    window.setTimeout(() => resolve({ data: payload }), delay);
+    globalThis.setTimeout(() => resolve({ data: payload }), delay);
   });
 
 export async function uploadFile(file) {
@@ -54,7 +54,7 @@ export async function extractData(file) {
       ocrText:
         'Name: John Doe\nPhone: 9876543210\nEmail: john@gmail.com\nAddress: Hyderabad\nDate: 2026-06-28\nNotes: Offline OCR extraction completed with local CPU inference.',
     },
-    900,
+    900
   );
 }
 
@@ -67,7 +67,12 @@ export async function getHistory() {
       fileName: 'admission-form.pdf',
       uploadedAt: '2026-06-27 16:18',
       confidence: 89,
-      data: { ...mockRecord.data, name: 'Asha Rao', email: 'asha.rao@gmail.com', recordType: 'Admission form' },
+      data: {
+        ...mockRecord.data,
+        name: 'Asha Rao',
+        email: 'asha.rao@gmail.com',
+        recordType: 'Admission form',
+      },
     },
     {
       ...mockRecord,
@@ -75,7 +80,12 @@ export async function getHistory() {
       fileName: 'loan-application.jpg',
       uploadedAt: '2026-06-26 09:05',
       confidence: 91,
-      data: { ...mockRecord.data, name: 'Rahul Mehta', address: 'Bengaluru', recordType: 'Loan application' },
+      data: {
+        ...mockRecord.data,
+        name: 'Rahul Mehta',
+        address: 'Bengaluru',
+        recordType: 'Loan application',
+      },
     },
   ]);
 }

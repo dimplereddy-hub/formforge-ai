@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.git
+backend/venv
+backend/__pycache__
+backend/uploads
+backend/output
+package-lock.json

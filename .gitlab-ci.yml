@@ -1,0 +1,46 @@
+stages:
+  - lint
+  - test
+  - audit
+  - security
+  - release
+
+lint:
+  image: node:20
+  stage: lint
+  script:
+    - npm ci
+    - npm run lint
+    - npm run lint:biome
+    - npm run lint:oxlint
+    - npm run format:check
+    - npm run knip
+
+test:
+  image: node:20
+  stage: test
+  script:
+    - npm ci
+    - npm run coverage
+
+audit:
+  image: node:20
+  stage: audit
+  script:
+    - npm ci
+    - npm run audit
+
+secret_scan:
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: ['']
+  stage: security
+  script:
+    - gitleaks detect --source . --config .gitleaks.toml --redact
+
+changelog_check:
+  image: orhunp/git-cliff:latest
+  stage: release
+  script:
+    - git-cliff --config .git-cliff.toml --output CHANGELOG.md
+    - git diff --exit-code CHANGELOG.md

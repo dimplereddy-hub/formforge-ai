@@ -43,6 +43,7 @@ cp .env.example .env
 ```
 
 Edit `.env` to set:
+
 - `OLLAMA_BASE_URL`: Ollama server URL (default: http://localhost:11434)
 - `OLLAMA_MODEL`: LLM model (default: phi3:mini)
 - `DATABASE_URL`: SQLite database path
@@ -201,35 +202,39 @@ LOG_LEVEL=INFO
 
 ### forms table
 
-| Column | Type | Description |
-|--------|------|-------------|
-| id | INTEGER | Primary key |
-| filename | STRING | Original filename |
-| raw_text | TEXT | OCR extracted text |
-| json_data | JSON | Structured extracted data |
-| created_at | DATETIME | Creation timestamp |
+| Column     | Type     | Description               |
+| ---------- | -------- | ------------------------- |
+| id         | INTEGER  | Primary key               |
+| filename   | STRING   | Original filename         |
+| raw_text   | TEXT     | OCR extracted text        |
+| json_data  | JSON     | Structured extracted data |
+| created_at | DATETIME | Creation timestamp        |
 
 ## Services
 
 ### OCRService
+
 - Extract text from images and PDFs
 - Support for JPG, PNG, JPEG, PDF, BMP, TIFF
 - Confidence scores for each word
 - Line-by-line extraction
 
 ### AIService
+
 - Send text to Ollama
 - Extract structured JSON
 - Robust error handling
 - Connection retry logic
 
 ### ParserService
+
 - Validate JSON responses
 - Fix common JSON errors
 - Sanitize data
 - Support for schema validation
 
 ### ExportService
+
 - Export to JSON
 - Export to CSV
 - Export to JSONL
@@ -300,33 +305,43 @@ curl http://localhost:8000/health
 ## Troubleshooting
 
 ### Ollama Connection Error
+
 ```
 Error: Cannot connect to Ollama server
 ```
+
 **Solution**: Ensure Ollama is running on the configured URL
+
 ```bash
 ollama serve
 ```
 
 ### No Text Detected
+
 ```
 Error: No text detected in image
 ```
+
 **Solution**: Upload a clearer image with better resolution and contrast
 
 ### Model Not Found
+
 ```
 Error: Model 'phi3:mini' not found
 ```
+
 **Solution**: Download the model first
+
 ```bash
 ollama pull phi3:mini
 ```
 
 ### Database Lock Error
+
 ```
 Error: database is locked
 ```
+
 **Solution**: SQLite doesn't support concurrent writes. Restart the app or adjust pooling.
 
 ## Performance Tips
@@ -336,6 +351,7 @@ Error: database is locked
 2. **LLM**: Smaller models (phi3:mini, mistral) are faster. Larger models are more accurate.
 
 3. **Concurrent Requests**: Use a production ASGI server for multiple workers:
+
    ```bash
    gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker
    ```
@@ -355,21 +371,25 @@ Error: database is locked
 ## Development
 
 ### Running Tests
+
 ```bash
 pytest tests/
 ```
 
 ### Type Checking
+
 ```bash
 mypy app/
 ```
 
 ### Code Formatting
+
 ```bash
 black app/
 ```
 
 ### Linting
+
 ```bash
 pylint app/
 ```
@@ -393,6 +413,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 Build and run:
+
 ```bash
 docker build -t formforge-ai-backend .
 docker run -p 8000:8000 -v $(pwd)/database:/app/database formforge-ai-backend

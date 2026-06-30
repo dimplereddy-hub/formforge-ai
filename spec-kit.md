@@ -14,11 +14,11 @@ Develop an offline-first AI application that converts handwritten and printed fo
 
 ## Target Users
 
-* Hospitals
-* Educational Institutions
-* Government Offices
-* Banks
-* Small Businesses
+- Hospitals
+- Educational Institutions
+- Government Offices
+- Banks
+- Small Businesses
 
 ---
 
@@ -36,33 +36,33 @@ FormForge AI extracts structured information from scanned forms using OCR and lo
 
 ## Functional Requirements
 
-* Upload image or PDF
-* OCR text extraction
-* Automatic field identification
-* Generate structured JSON
-* Store extracted records
-* Search saved records
-* Export JSON and CSV
-* Online synchronization
+- Upload image or PDF
+- OCR text extraction
+- Automatic field identification
+- Generate structured JSON
+- Store extracted records
+- Search saved records
+- Export JSON and CSV
+- Online synchronization
 
 ---
 
 ## Non-Functional Requirements
 
-* Offline-first
-* CPU-only inference
-* Fast response time
-* Secure local storage
-* Cross-platform compatibility
-* Responsive user interface
+- Offline-first
+- CPU-only inference
+- Fast response time
+- Secure local storage
+- Cross-platform compatibility
+- Responsive user interface
 
 ---
 
 ## Input
 
-* JPG
-* PNG
-* PDF
+- JPG
+- PNG
+- PDF
 
 ---
 
@@ -85,10 +85,10 @@ Example:
 
 ## AI Components
 
-* PaddleOCR
-* Ollama
-* Phi-3 Mini
-* llama.cpp
+- PaddleOCR
+- Ollama
+- Phi-3 Mini
+- llama.cpp
 
 ---
 
@@ -132,8 +132,8 @@ Export / Search / Sync
 
 ## Future Scope
 
-* Multi-language support
-* Signature detection
-* QR code extraction
-* Batch uploads
-* Mobile application
+- Multi-language support
+- Signature detection
+- QR code extraction
+- Batch uploads
+- Mobile application
