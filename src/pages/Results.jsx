@@ -34,14 +34,24 @@ export default function Results({ app }) {
           <div>
             <p className="text-sm font-semibold text-primary">Extraction results</p>
             <h1 className="mt-1 text-3xl font-black tracking-tight">Structured form output</h1>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{result.fileName} · {result.uploadedAt}</p>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              {result.fileName} · {result.uploadedAt}
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button className="primary-btn" type="button" onClick={() => downloadText('formforge-data.json', json, 'application/json')}>
+            <button
+              className="primary-btn"
+              type="button"
+              onClick={() => downloadText('formforge-data.json', json, 'application/json')}
+            >
               <FileJson className="h-4 w-4" />
               Export JSON
             </button>
-            <button className="secondary-btn" type="button" onClick={() => downloadText('formforge-data.csv', toCsv(result.data), 'text/csv')}>
+            <button
+              className="secondary-btn"
+              type="button"
+              onClick={() => downloadText('formforge-data.csv', toCsv(result.data), 'text/csv')}
+            >
               <FileDown className="h-4 w-4" />
               Export CSV
             </button>
@@ -49,7 +59,11 @@ export default function Results({ app }) {
               <Copy className="h-4 w-4" />
               Copy JSON
             </button>
-            <button className="secondary-btn" type="button" onClick={() => downloadText('formforge-ocr.txt', result.ocrText, 'text/plain')}>
+            <button
+              className="secondary-btn"
+              type="button"
+              onClick={() => downloadText('formforge-ocr.txt', result.ocrText, 'text/plain')}
+            >
               <Download className="h-4 w-4" />
               Download
             </button>
@@ -65,11 +79,15 @@ export default function Results({ app }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="glass-card rounded-lg p-5">
           <h2 className="mb-3 text-lg font-bold">OCR extracted text</h2>
-          <pre className="min-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-4 text-sm leading-6 text-slate-100 dark:border-slate-700">{result.ocrText}</pre>
+          <pre className="min-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-4 text-sm leading-6 text-slate-100 dark:border-slate-700">
+            {result.ocrText}
+          </pre>
         </section>
         <section className="glass-card rounded-lg p-5">
           <h2 className="mb-3 text-lg font-bold">Structured JSON viewer</h2>
-          <pre className="min-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-4 text-sm leading-6 text-blue-100 dark:border-slate-700">{json}</pre>
+          <pre className="min-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-950 p-4 text-sm leading-6 text-blue-100 dark:border-slate-700">
+            {json}
+          </pre>
         </section>
       </div>
     </div>

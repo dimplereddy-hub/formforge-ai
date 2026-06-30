@@ -24,16 +24,16 @@ The application accepts scanned forms, PDFs, or images and automatically extract
 
 ## Features
 
-* Offline-first architecture
-* CPU-only AI inference
-* OCR-based text extraction
-* Automatic field detection
-* Structured JSON generation
-* CSV export
-* Local SQLite storage
-* Search previous records
-* Optional cloud synchronization
-* Responsive web interface
+- Offline-first architecture
+- CPU-only AI inference
+- OCR-based text extraction
+- Automatic field detection
+- Structured JSON generation
+- CSV export
+- Local SQLite storage
+- Search previous records
+- Optional cloud synchronization
+- Responsive web interface
 
 ---
 
@@ -71,24 +71,24 @@ Search / Export / Sync
 
 ### Frontend
 
-* React
-* Tailwind CSS
+- React
+- Tailwind CSS
 
 ### Backend
 
-* FastAPI
+- FastAPI
 
 ### AI
 
-* PaddleOCR
-* Ollama
-* Phi-3 Mini
-* llama.cpp
+- PaddleOCR
+- Ollama
+- Phi-3 Mini
+- llama.cpp
 
 ### Database
 
-* SQLite (Offline)
-* PostgreSQL / Supabase (Online Sync)
+- SQLite (Offline)
+- PostgreSQL / Supabase (Online Sync)
 
 ---
 
@@ -106,11 +106,11 @@ When internet is available, users can synchronize records, back up data, and acc
 
 ## Future Enhancements
 
-* Multi-language OCR
-* QR code extraction
-* Digital signatures
-* Batch document processing
-* Mobile application
+- Multi-language OCR
+- QR code extraction
+- Digital signatures
+- Batch document processing
+- Mobile application
 
 ---
 

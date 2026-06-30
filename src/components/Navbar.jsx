@@ -17,7 +17,9 @@ export default function Navbar({ darkMode, setDarkMode }) {
           </span>
           <span>
             <span className="block text-base font-bold tracking-tight">FormForge AI</span>
-            <span className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">Offline OCR workspace</span>
+            <span className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
+              Offline OCR workspace
+            </span>
           </span>
         </NavLink>
 

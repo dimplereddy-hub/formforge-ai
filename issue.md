@@ -40,18 +40,18 @@ The project will be developed using GitLab Issues to ensure effective task manag
 
 ## Issue Labels
 
-* frontend
-* backend
-* ai
-* ocr
-* database
-* documentation
-* enhancement
-* bug
-* testing
-* ci/cd
-* high-priority
-* medium-priority
+- frontend
+- backend
+- ai
+- ocr
+- database
+- documentation
+- enhancement
+- bug
+- testing
+- ci/cd
+- high-priority
+- medium-priority
 
 ---
 
@@ -59,22 +59,22 @@ The project will be developed using GitLab Issues to ensure effective task manag
 
 ### Phase 1
 
-* Project setup
-* README
-* Spec Kit
-* Work Division
-* Issue Planning
+- Project setup
+- README
+- Spec Kit
+- Work Division
+- Issue Planning
 
 ### Phase 2
 
-* Frontend Development
-* Backend Development
-* AI Integration
-* MVP Completion
+- Frontend Development
+- Backend Development
+- AI Integration
+- MVP Completion
 
 ### Phase 3
 
-* Testing
-* Documentation
-* CI/CD Validation
-* Final Demonstration
+- Testing
+- Documentation
+- CI/CD Validation
+- Final Demonstration

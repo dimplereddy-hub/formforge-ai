@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/App.jsx"],
+  "project": ["src/**/*.{js,jsx}", "*.config.js", "*.config.cjs"],
+  "ignoreDependencies": ["@testing-library/react", "gitleaks", "jest"],
+  "ignoreBinaries": ["git-cliff", "gitleaks"]
+}

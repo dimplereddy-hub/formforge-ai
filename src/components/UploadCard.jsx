@@ -41,7 +41,8 @@ export default function UploadCard({ file, setFile, onUpload, loading }) {
         </div>
         <h2 className="text-xl font-bold tracking-tight">Drop a form to extract structured data</h2>
         <p className="mt-2 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-          Upload scanned paperwork, handwritten forms, or PDFs and preview a CPU-powered OCR workflow with mock AI output.
+          Upload scanned paperwork, handwritten forms, or PDFs and preview a CPU-powered OCR
+          workflow with mock AI output.
         </p>
 
         <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
@@ -49,7 +50,12 @@ export default function UploadCard({ file, setFile, onUpload, loading }) {
             <FileUp className="h-4 w-4" />
             Choose file
           </button>
-          <button className="secondary-btn" type="button" disabled={!file || loading} onClick={onUpload}>
+          <button
+            className="secondary-btn"
+            type="button"
+            disabled={!file || loading}
+            onClick={onUpload}
+          >
             <Sparkles className="h-4 w-4" />
             Upload & Extract
           </button>
@@ -65,14 +71,23 @@ export default function UploadCard({ file, setFile, onUpload, loading }) {
 
         <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
           {['PNG', 'JPG', 'PDF'].map((format) => (
-            <span key={format} className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800 dark:text-slate-300">
+            <span
+              key={format}
+              className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800 dark:text-slate-300"
+            >
               {format}
             </span>
           ))}
         </div>
-        {file && <p className="mt-4 text-sm font-medium text-slate-700 dark:text-slate-200">{file.name}</p>}
+        {file && (
+          <p className="mt-4 text-sm font-medium text-slate-700 dark:text-slate-200">{file.name}</p>
+        )}
       </div>
-      {loading && <div className="mt-4"><LoadingSpinner /></div>}
+      {loading && (
+        <div className="mt-4">
+          <LoadingSpinner />
+        </div>
+      )}
     </section>
   );
 }

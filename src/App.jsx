@@ -29,7 +29,9 @@ const sampleResult = {
 };
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('formforge-theme') === 'dark');
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('formforge-theme') === 'dark'
+  );
   const [latestResult, setLatestResult] = useState(sampleResult);
   const [toasts, setToasts] = useState([]);
 
@@ -48,7 +50,7 @@ export default function App() {
 
   const appContext = useMemo(
     () => ({ latestResult, setLatestResult, notify, darkMode, setDarkMode }),
-    [latestResult, darkMode],
+    [latestResult, darkMode]
   );
 
   return (
@@ -72,7 +74,10 @@ export default function App() {
       </div>
       <div className="fixed bottom-5 right-5 z-50 flex w-[calc(100%-2.5rem)] max-w-sm flex-col gap-3">
         {toasts.map((toast) => (
-          <div key={toast.id} className="glass-card flex items-center gap-3 rounded-lg px-4 py-3 text-sm">
+          <div
+            key={toast.id}
+            className="glass-card flex items-center gap-3 rounded-lg px-4 py-3 text-sm"
+          >
             <CheckCircle2 className="h-5 w-5 flex-none text-emerald-500" />
             <span className="flex-1 text-slate-700 dark:text-slate-100">{toast.message}</span>
             <button
