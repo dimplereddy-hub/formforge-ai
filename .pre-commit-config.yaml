@@ -11,3 +11,8 @@ repos:
     hooks:
       - id: prettier
         additional_dependencies: ["prettier@4.0.0"]
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.0.3
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]

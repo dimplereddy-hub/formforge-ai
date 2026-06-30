@@ -1,0 +1,25 @@
+stages:
+  - lint
+  - test
+  - audit
+
+lint:
+  image: node:20
+  stage: lint
+  script:
+    - npm ci
+    - npm run lint
+
+test:
+  image: node:20
+  stage: test
+  script:
+    - npm ci
+    - npm run test
+
+audit:
+  image: node:20
+  stage: audit
+  script:
+    - npm ci
+    - npm run audit || true

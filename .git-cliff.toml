@@ -1,0 +1,2 @@
+[git-cliff]
+section_map = { feat = "Features", fix = "Bug Fixes", docs = "Documentation" }
