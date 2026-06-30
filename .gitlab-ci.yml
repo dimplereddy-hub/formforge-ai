@@ -1,3 +1,12 @@
+default:
+  tags:
+    - windows
+    - formforge-ai
+  before_script:
+    - node --version
+    - npm --version
+    - npm ci
+
 stages:
   - lint
   - format
@@ -9,62 +18,46 @@ stages:
   - release
 
 lint:
-  image: node:20
   stage: lint
   script:
-    - npm ci
     - npm run lint
     - npm run lint:biome
     - npm run lint:oxlint
     - npm run knip
 
 format:
-  image: node:20
   stage: format
   script:
-    - npm ci
     - npm run format:check
 
 type_check:
-  image: node:20
   stage: type_check
   script:
-    - npm ci
     - npm run type_check
     - npx tsc --noEmit
 
 test:
-  image: node:20
   stage: test
   script:
-    - npm ci
     - npm run test
 
 coverage:
-  image: node:20
   stage: coverage
   script:
-    - npm ci
     - npm run coverage
 
 dependency_audit:
-  image: node:20
   stage: audit
   script:
-    - npm ci
     - npm run audit
 
 secret_scan:
-  image:
-    name: zricethezav/gitleaks:latest
-    entrypoint: ['']
   stage: security
   script:
-    - gitleaks detect --source . --config .gitleaks.toml --redact
+    - npx gitleaks detect --source . --config .gitleaks.toml --redact
 
 changelog_check:
-  image: orhunp/git-cliff:latest
   stage: release
   script:
-    - git-cliff --config .git-cliff.toml --output CHANGELOG.md
+    - npx git-cliff --config .git-cliff.toml --output CHANGELOG.md
     - git diff --exit-code CHANGELOG.md
